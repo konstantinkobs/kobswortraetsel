@@ -1,0 +1,36 @@
+name: Icons erzeugen
+
+# Die PNG-Icons werden hier erzeugt und committet, weil sie nicht
+# als Textdateien ins Repo gepusht werden können. Läuft nur, wenn
+# sich die Icons tatsächlich ändern – kein Commit-Loop.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pillow installieren und Icons erzeugen
+        run: |
+          pip install --quiet Pillow
+          python3 tools/make_icons.py
+      - name: Icons committen, falls neu oder geändert
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons/
+          if git diff --cached --quiet; then
+            echo "Icons unverändert."
+          else
+            git commit -m "PNG-Icons erzeugen"
+            git push
+          fi
