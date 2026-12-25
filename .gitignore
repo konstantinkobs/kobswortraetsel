@@ -1,0 +1,6 @@
+# Klartext der Kobs-Fragen – NIEMALS committen!
+kobs-fragen.json
+
+# Lokale Reste
+.DS_Store
+node_modules/

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kobsworträtsel</title>
+<meta name="description" content="Schwedenrätsel für die ganze Familie – mit großem Raster und Kobs-Modus.">
+<meta name="theme-color" content="#15619D">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Kobsworträtsel">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="kopf">
+  <h1>Kobsworträtsel</h1>
+  <div class="kopf-rechts">
+    <span id="kobs-status" class="kobs-status" hidden>Kobs-Modus aktiv</span>
+    <button id="btn-kobs" class="btn btn-kobs" type="button">Kobs-Modus</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="board-wrap" aria-label="Rätsel-Raster">
+    <div id="board" class="board" role="grid" aria-label="Kreuzworträtsel"></div>
+  </section>
+
+  <section class="steuerung">
+    <div class="hinweis-leiste">
+      <button id="btn-prev" class="pfeil-btn" type="button" aria-label="Vorheriger Hinweis">‹</button>
+      <div id="hinweis-text" class="hinweis-text" aria-live="polite">Lädt …</div>
+      <button id="btn-next" class="pfeil-btn" type="button" aria-label="Nächster Hinweis">›</button>
+    </div>
+
+    <div id="meldung" class="meldung" aria-live="polite"></div>
+
+    <div id="kacheln" class="kacheln" aria-label="Buchstabenkacheln"></div>
+
+    <div class="aktionen">
+      <button id="btn-neu" class="btn" type="button">Neues Spiel</button>
+      <button id="btn-hinweis" class="btn btn-hinweis" type="button">Hinweis</button>
+      <button id="btn-pruefen" class="btn" type="button">Prüfen</button>
+      <button id="btn-loeschen" class="btn" type="button">⌫ Löschen</button>
+    </div>
+  </section>
+</main>
+
+<!-- Passwort-Dialog für den Kobs-Modus -->
+<div id="kobs-dialog" class="dialog-hintergrund" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="kobs-titel">
+    <h2 id="kobs-titel">Kobs-Modus</h2>
+    <div id="kobs-form">
+      <p>Bitte das Familien-Passwort eingeben.<br>Dann kommen Fragen über die Familie dazu.</p>
+      <label class="sr-only" for="kobs-passwort">Passwort</label>
+      <input id="kobs-passwort" type="password" autocomplete="current-password"
+             autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Passwort">
+      <p id="kobs-fehler" class="fehler" role="alert" hidden></p>
+      <div class="dialog-buttons">
+        <button id="btn-kobs-entsperren" class="btn btn-hinweis" type="button">Entsperren</button>
+        <button id="btn-kobs-abbrechen" class="btn" type="button">Abbrechen</button>
+      </div>
+    </div>
+    <div id="kobs-aktiv" hidden>
+      <p>Der Kobs-Modus ist aktiv. In jedem neuen Spiel sind Familienfragen dabei.<br>Das Passwort ist auf diesem Gerät gespeichert.</p>
+      <div class="dialog-buttons">
+        <button id="btn-kobs-neu" class="btn btn-hinweis" type="button">Neues Spiel mit Kobs-Fragen</button>
+        <button id="btn-kobs-beenden" class="btn" type="button">Kobs-Modus sperren (Passwort löschen)</button>
+        <button id="btn-kobs-schliessen" class="btn" type="button">Schließen</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bestätigung / Glückwunsch -->
+<div id="info-dialog" class="dialog-hintergrund" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="info-titel">
+    <h2 id="info-titel"></h2>
+    <p id="info-text"></p>
+    <div class="dialog-buttons">
+      <button id="btn-info-ja" class="btn btn-hinweis" type="button">Ja</button>
+      <button id="btn-info-nein" class="btn" type="button">Nein</button>
+    </div>
+  </div>
+</div>
+
+<script src="generator.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,286 @@
+/* Kobsworträtsel – große Schrift, hohe Kontraste, iPad-optimiert.
+   Palette angelehnt an sudoKOBS. */
+:root {
+  --dark: #191308;
+  --light: #FFFBFC;
+  --red: #FE5F55;
+  --green: #C4F1BE;
+  --grey: #D3D4D9;
+  --blue: #15619D;
+  --blue-light: #BFE0F5;
+  --yellow: #FFE58A;
+  --paper: #FFF8EC;
+  --blocked: #E9E7E0;
+  --wrong: #FFD2CE;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--dark);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Kopfzeile ---------- */
+.kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px 4px;
+}
+.kopf h1 {
+  margin: 0;
+  font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", system-ui, sans-serif;
+  font-size: clamp(30px, 5vw, 44px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--blue);
+}
+.kopf-rechts { display: flex; align-items: center; gap: 10px; }
+.kobs-status {
+  background: var(--green);
+  border: 2px solid #4c9a45;
+  color: #1d4d1a;
+  font-weight: 700;
+  font-size: 17px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 10px 12px;
+  min-height: 0;
+}
+.board-wrap {
+  width: min(100%, calc((100dvh - 448px) * 9 / 8));
+  min-width: min(100%, 320px);
+}
+.steuerung {
+  width: min(100%, 820px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+@media (orientation: landscape) and (min-width: 700px) {
+  .layout { flex-direction: row; align-items: center; justify-content: center; gap: 18px; }
+  .board-wrap { width: min(56vw, calc((100dvh - 110px) * 9 / 8)); flex: none; }
+  .steuerung { width: auto; flex: 1; max-width: 460px; }
+}
+
+/* ---------- Raster ---------- */
+.board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  aspect-ratio: 9 / 8;
+  width: 100%;
+  border: 3px solid var(--dark);
+  background: var(--dark);
+  gap: 2px;
+  container-type: inline-size;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--light);
+  overflow: hidden;
+  cursor: pointer;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: var(--dark);
+}
+.cell.blocked { background: var(--blocked); cursor: default; }
+.cell.clue {
+  background: var(--grey);
+  font-size: 1.95cqw;
+  line-height: 1.08;
+  font-weight: 600;
+  text-align: center;
+  padding: 3px 3px 12px;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+.cell.clue.selected { background: var(--yellow); }
+.cell.clue.family { box-shadow: inset 0 0 0 3px #4c9a45; }
+.cell.letter { font-size: 5.6cqw; font-weight: 700; text-transform: uppercase; }
+.cell.letter.in-word { background: var(--blue-light); }
+.cell.letter.next-cell { box-shadow: inset 0 0 0 4px var(--blue); }
+.cell.letter.correct { background: var(--green); }
+.cell.letter.wrong { background: var(--wrong); color: #8f1d14; }
+.cell.letter.revealed { color: var(--blue); }
+.cell .pfeil {
+  position: absolute;
+  width: 2.3cqw; height: 2.3cqw;
+  min-width: 14px; min-height: 14px;
+  pointer-events: none;
+}
+.cell .pfeil.pos-br { right: 1px; bottom: 1px; }
+.cell .pfeil.pos-tr { right: 1px; top: 1px; }
+.cell .pfeil.pos-bl { left: 1px; bottom: 1px; }
+
+/* ---------- Hinweis-Leiste ---------- */
+.hinweis-leiste {
+  display: flex;
+  align-items: stretch;
+  background: var(--blue);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 84px;
+}
+.hinweis-text {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  font-size: clamp(28px, 4.6vw, 40px);
+  font-weight: 700;
+  line-height: 1.15;
+  padding: 10px 6px;
+}
+.pfeil-btn {
+  flex: none;
+  width: 72px;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 56px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.pfeil-btn:active { background: rgba(255, 255, 255, 0.25); }
+
+.meldung {
+  min-height: 32px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* ---------- Buchstabenkacheln ---------- */
+.kacheln {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  min-height: 148px;
+  align-content: flex-start;
+}
+.kachel {
+  width: 68px; height: 68px;
+  border: 3px solid var(--dark);
+  border-radius: 12px;
+  background: var(--light);
+  color: var(--dark);
+  font-size: 34px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--dark);
+  touch-action: manipulation;
+}
+.kachel:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--dark); }
+.kachel.used { visibility: hidden; }
+
+/* ---------- Buttons ---------- */
+.aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.btn {
+  min-height: 60px;
+  padding: 12px 22px;
+  border: 3px solid var(--dark);
+  border-radius: var(--radius);
+  background: var(--light);
+  color: var(--dark);
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.btn:active { transform: translateY(2px); }
+.btn-hinweis { background: #1E9BF0; border-color: #0d5c8f; color: #fff; }
+.btn-kobs { background: var(--green); min-height: 52px; font-size: 20px; }
+
+/* ---------- Dialoge ---------- */
+.dialog-hintergrund {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 19, 8, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+.dialog-hintergrund[hidden] { display: none; }
+.dialog {
+  background: var(--light);
+  border: 3px solid var(--dark);
+  border-radius: 20px;
+  padding: 28px;
+  width: min(100%, 520px);
+  text-align: center;
+}
+.dialog h2 {
+  margin: 0 0 12px;
+  font-family: "Chalkboard SE", "Marker Felt", "Comic Sans MS", system-ui, sans-serif;
+  font-size: 40px;
+  color: var(--blue);
+}
+.dialog p { font-size: 22px; line-height: 1.4; }
+.dialog input {
+  width: 100%;
+  font-size: 28px;
+  padding: 16px;
+  border: 3px solid var(--dark);
+  border-radius: var(--radius);
+  text-align: center;
+  margin: 10px 0;
+}
+.dialog .fehler { color: #b3261e; font-weight: 700; }
+.dialog-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+.dialog-buttons .btn { width: 100%; }

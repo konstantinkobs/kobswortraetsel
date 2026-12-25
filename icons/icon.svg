@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#15619D"/>
+  <g stroke="#191308" stroke-width="6">
+    <rect x="46" y="46" width="105" height="105" fill="#D3D4D9"/>
+    <rect x="151" y="46" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="256" y="46" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="361" y="46" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="46" y="151" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="151" y="151" width="105" height="105" fill="#FFE08A"/>
+    <rect x="256" y="151" width="105" height="105" fill="#BCDEF6"/>
+    <rect x="361" y="151" width="105" height="105" fill="#BCDEF6"/>
+    <rect x="46" y="256" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="151" y="256" width="105" height="105" fill="#D3D4D9"/>
+    <rect x="256" y="256" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="361" y="256" width="105" height="105" fill="#C4F1BE"/>
+    <rect x="46" y="361" width="105" height="105" fill="#D3D4D9"/>
+    <rect x="151" y="361" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="256" y="361" width="105" height="105" fill="#FFFBFC"/>
+    <rect x="361" y="361" width="105" height="105" fill="#FFFBFC"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="bold" font-size="56" fill="#191308" text-anchor="middle">
+    <text x="203" y="118">K</text>
+    <text x="308" y="118">O</text>
+    <text x="413" y="118">B</text>
+    <text x="308" y="223">S</text>
+    <text x="413" y="433">?</text>
+  </g>
+</svg>
